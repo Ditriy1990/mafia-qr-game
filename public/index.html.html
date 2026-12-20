@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мафия QR</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    #qrcode { margin: 16px 0; }
+    button { padding: 8px 16px; margin: 4px; cursor: pointer; }
+    .player { padding: 6px; border-bottom: 1px solid #eee; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>🐺 Мафия</h1>
+
+  <!-- Экран входа -->
+  <div id="entry-screen">
+    <input id="nickname" placeholder="Ваш никнейм" />
+    <select id="gender">
+      <option value="male">Мужчина (1 голос)</option>
+      <option value="female">Женщина (2 голоса)</option>
+    </select>
+    <button onclick="createRoom()">Создать комнату</button>
+    <button onclick="joinByCode()">Войти по коду</button>
+  </div>
+
+  <!-- Экран лобби -->
+  <div id="lobby-screen" class="hidden">
+    <h2>Лобби: <span id="room-id"></span></h2>
+    <div id="qrcode"></div>
+    <p>Сканируйте QR-код или введите код комнаты</p>
+    <div id="players-list"></div>
+    <div id="host-controls" class="hidden">
+      <h3>Настройка ролей</h3>
+      <div id="role-config"></div>
+      <button onclick="startGame()">Начать игру</button>
+    </div>
+  </div>
+
+  <!-- Экран игры -->
+  <div id="game-screen" class="hidden">
+    <h2>Ваша роль: <span id="my-role"></span></h2>
+    <div id="game-players"></div>
+    <div id="vote-controls"></div>
+    <button id="resolve-btn" class="hidden" onclick="resolveVote()">Объявить результат</button>
+  </div>
+
+  <script src="/client.js"></script>
+</body>
+</html>
